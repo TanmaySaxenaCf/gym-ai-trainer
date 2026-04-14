@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — FitCoach AI</title>
+  <link rel="stylesheet" href="/css/style.css?v=7">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#6366f1">
+</head>
+<body class="app-page">
+  <nav class="navbar app-nav">
+    <a href="/dashboard" class="nav-brand">
+      <span class="logo">🏋️</span>
+      <span class="brand-text">FitCoach <span class="ai-badge">AI</span></span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinksMenu">
+      <a href="/dashboard" class="nav-link">📊 Dashboard</a>
+      <a href="/chat" class="nav-link">💬 Chat</a>
+      <a href="/quiz" class="nav-link">📝 Quiz</a>
+      <a href="/records" class="nav-link">🏆 Records</a>
+      <a href="/profile" class="nav-link active">👤 Profile</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☀️</button>
+      <button class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+    </div>
+  </nav>
+
+  <main class="dashboard-container">
+    <section class="welcome-section fade-in-up">
+      <h1>👤 Your <span class="gradient-text">Profile</span></h1>
+      <p>Manage your account, view stats, and export your data.</p>
+    </section>
+
+    <!-- Profile Info -->
+    <section class="profile-card fade-in-up">
+      <div class="profile-header">
+        <div class="profile-avatar-large">💪</div>
+        <div class="profile-name-info">
+          <h2 id="profileUsername">Loading...</h2>
+          <p id="profileEmail" class="text-muted"></p>
+          <p id="profileMemberSince" class="text-muted"></p>
+        </div>
+      </div>
+
+      <div class="profile-stats-row">
+        <div class="profile-stat"><span class="profile-stat-val" id="profMessages">0</span><span class="profile-stat-lbl">Messages</span></div>
+        <div class="profile-stat"><span class="profile-stat-val" id="profQuizzes">0</span><span class="profile-stat-lbl">Quizzes</span></div>
+        <div class="profile-stat"><span class="profile-stat-val" id="profMedals">0</span><span class="profile-stat-lbl">Medals</span></div>
+        <div class="profile-stat"><span class="profile-stat-val" id="profRecords">0</span><span class="profile-stat-lbl">Records</span></div>
+        <div class="profile-stat"><span class="profile-stat-val" id="profStreak">0</span><span class="profile-stat-lbl">🔥 Streak</span></div>
+      </div>
+    </section>
+
+    <!-- Edit Profile -->
+    <section class="profile-section fade-in-up">
+      <h2 class="section-heading">✏️ Edit Profile</h2>
+      <form id="editProfileForm" class="profile-form">
+        <div class="bmi-form-grid">
+          <div class="form-group">
+            <label for="editLevel">Fitness Level</label>
+            <select id="editLevel">
+              <option value="beginner">🌱 Beginner</option>
+              <option value="intermediate">💪 Intermediate</option>
+              <option value="advanced">🔥 Advanced</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="editGoal">Fitness Goal</label>
+            <select id="editGoal">
+              <option value="lose_weight">🏃 Lose Weight</option>
+              <option value="build_muscle">🏋️ Build Muscle</option>
+              <option value="get_fit">💪 Get Generally Fit</option>
+              <option value="flexibility">🧘 Improve Flexibility</option>
+              <option value="learn">📚 Learn About Fitness</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <span id="editFeedback" class="record-feedback"></span>
+      </form>
+    </section>
+
+    <!-- Change Password -->
+    <section class="profile-section fade-in-up">
+      <h2 class="section-heading">🔒 Change Password</h2>
+      <form id="changePasswordForm" class="profile-form">
+        <div class="bmi-form-grid">
+          <div class="form-group">
+            <label for="currentPass">Current Password</label>
+            <input type="password" id="currentPass" required minlength="6" aria-label="Current password">
+          </div>
+          <div class="form-group">
+            <label for="newPass">New Password</label>
+            <input type="password" id="newPass" required minlength="6" aria-label="New password">
+            <div class="password-strength" id="passStrength"></div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Change Password</button>
+        <span id="passFeedback" class="record-feedback"></span>
+      </form>
+    </section>
+
+    <!-- Data Export -->
+    <section class="profile-section fade-in-up">
+      <h2 class="section-heading">📦 Your Data</h2>
+      <p style="margin-bottom:16px;color:var(--text-dim)">Download your data or delete your account.</p>
+      <div class="export-buttons">
+        <a href="/api/export/data" target="_blank" class="btn btn-outline">📥 Export All Data (JSON)</a>
+        <a href="/api/export/records-csv" target="_blank" class="btn btn-outline">📊 Export Records (CSV)</a>
+        <a href="/api/export/chat-txt" target="_blank" class="btn btn-outline">💬 Export Chat (TXT)</a>
+      </div>
+      <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--border)">
+        <button class="btn btn-danger" id="deleteAccountBtn" aria-label="Delete account permanently">🗑️ Delete Account & All Data</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+  <script src="/js/common.js?v=7"></script>
+  <script src="/js/profile.js?v=7"></script>
+</body>
+</html>

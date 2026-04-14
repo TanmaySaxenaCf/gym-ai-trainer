@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Records — FitCoach AI</title>
+  <link rel="stylesheet" href="/css/style.css?v=7">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#6366f1">
+</head>
+<body class="app-page">
+  <nav class="navbar app-nav">
+    <a href="/dashboard" class="nav-brand">
+      <span class="logo">🏋️</span>
+      <span class="brand-text">FitCoach <span class="ai-badge">AI</span></span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinksMenu">
+      <a href="/dashboard" class="nav-link">📊 Dashboard</a>
+      <a href="/chat" class="nav-link">💬 Chat</a>
+      <a href="/quiz" class="nav-link">📝 Quiz</a>
+      <a href="/records" class="nav-link active">🏆 Records</a>
+      <a href="/profile" class="nav-link">👤 Profile</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☀️</button>
+      <button class="btn btn-outline btn-sm" id="logoutBtn" aria-label="Log out">Logout</button>
+    </div>
+  </nav>
+
+  <main class="records-container">
+    <!-- Header with Summary -->
+    <section class="records-header fade-in-up">
+      <div class="records-title">
+        <h1>🏆 Personal Records & <span class="gradient-text">Progressive Weights</span></h1>
+        <p>Track your lifts, monitor your progress, and crush your PRs!</p>
+      </div>
+      <div class="records-summary-cards">
+        <div class="summary-mini-card">
+          <span class="summary-mini-icon">🏋️</span>
+          <div><span class="summary-mini-value" id="totalExercises">0</span><span class="summary-mini-label">Exercises</span></div>
+        </div>
+        <div class="summary-mini-card">
+          <span class="summary-mini-icon">📝</span>
+          <div><span class="summary-mini-value" id="totalEntries">0</span><span class="summary-mini-label">Entries</span></div>
+        </div>
+        <div class="summary-mini-card">
+          <span class="summary-mini-icon">💪</span>
+          <div><span class="summary-mini-value" id="heaviestLift">—</span><span class="summary-mini-label">Heaviest</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add New Record Form -->
+    <section class="add-record-section fade-in-up" style="--delay: 0.1s">
+      <h2 class="section-heading">➕ Log New Record</h2>
+      <form id="addRecordForm" class="record-form">
+        <div class="record-form-grid">
+          <div class="form-group">
+            <label for="exerciseName">Exercise</label>
+            <input type="text" id="exerciseName" placeholder="e.g. Bench Press" required list="exerciseList" autocomplete="off">
+            <datalist id="exerciseList"></datalist>
+          </div>
+          <div class="form-group">
+            <label for="recordCategory">Category</label>
+            <select id="recordCategory">
+              <option value="strength">🏋️ Strength</option>
+              <option value="cardio">🏃 Cardio</option>
+              <option value="bodyweight">💪 Bodyweight</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="recordWeight">Weight (kg)</label>
+            <input type="number" id="recordWeight" placeholder="0" step="0.5" min="0">
+          </div>
+          <div class="form-group">
+            <label for="recordReps">Reps</label>
+            <input type="number" id="recordReps" placeholder="1" min="1" value="1">
+          </div>
+          <div class="form-group form-group-wide">
+            <label for="recordNotes">Notes (optional)</label>
+            <input type="text" id="recordNotes" placeholder="e.g. Felt easy, could go heavier">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Log Record 🚀</button>
+        <span id="recordFeedback" class="record-feedback"></span>
+      </form>
+    </section>
+
+    <!-- Weight Tracker -->
+    <section class="weight-tracker-section fade-in-up" style="--delay: 0.15s">
+      <h2 class="section-heading">⚖️ Bodyweight Tracker</h2>
+      <div class="weight-tracker-card">
+        <form id="weightForm" class="weight-form">
+          <input type="number" id="weightInput" placeholder="Your weight in kg" step="0.1" min="20" required aria-label="Your weight in kg">
+          <button type="submit" class="btn btn-primary btn-sm">Log Today's Weight</button>
+        </form>
+        <div class="weight-chart" id="weightChart">
+          <p class="empty-state">Log your weight to see your trend here!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personal Records Grid -->
+    <section class="pr-grid-section fade-in-up" style="--delay: 0.2s">
+      <h2 class="section-heading">🏅 Your Personal Bests</h2>
+      <div class="pr-grid" id="prGrid">
+        <div class="empty-state">
+          <p>No records yet. Start logging your lifts above!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progression Chart for selected exercise -->
+    <section class="progression-section fade-in-up" style="--delay: 0.25s" id="progressionSection" style="display:none">
+      <h2 class="section-heading">📈 Progression: <span id="progressionExercise"></span></h2>
+      <div class="progression-chart" id="progressionChart"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+  <script src="/js/common.js?v=7"></script>
+  <script src="/js/records.js?v=7"></script>
+</body>
+</html>

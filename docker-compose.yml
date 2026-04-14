@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - gym-data:/app/data
+      - gym-logs:/app/logs
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+
+volumes:
+  gym-data:
+  gym-logs:

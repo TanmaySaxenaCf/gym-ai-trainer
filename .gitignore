@@ -1,0 +1,4 @@
+node_modules/
+gym.db
+.env
+logs/*.log

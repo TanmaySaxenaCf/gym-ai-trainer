@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — FitCoach AI</title>
+  <link rel="stylesheet" href="/css/style.css?v=7">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#6366f1">
+</head>
+<body class="auth-page">
+  <nav class="navbar">
+    <a href="/" class="nav-brand">
+      <span class="logo">🏋️</span>
+      <span class="brand-text">FitCoach <span class="ai-badge">AI</span></span>
+    </a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☀️</button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="auth-container">
+    <div class="auth-card fade-in-up">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Login</button>
+        <button class="auth-tab" data-tab="register">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form active">
+        <div class="form-header">
+          <h2>Welcome Back! 💪</h2>
+          <p>Continue your fitness journey</p>
+        </div>
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" placeholder="Enter your username" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Login →</button>
+        <div id="loginError" class="form-error"></div>
+        <div id="totpSection" class="form-group" style="display:none">
+          <label for="loginTotp">2FA Code</label>
+          <input type="text" id="loginTotp" placeholder="Enter 6-digit code" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code">
+        </div>
+        <div class="forgot-password-link">
+          <button type="button" class="btn-link" id="forgotPasswordBtn">Forgot Password?</button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form">
+        <div class="form-header">
+          <h2>Start Your Journey! 🚀</h2>
+          <p>Create your free account</p>
+        </div>
+        <div class="form-group">
+          <label for="regUsername">Username</label>
+          <input type="text" id="regUsername" placeholder="Choose a username" required>
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" placeholder="Create a strong password" required minlength="6">
+        </div>
+        <div class="password-strength" id="regPassStrength"></div>
+        <div class="form-group">
+          <label for="regLevel">Fitness Level</label>
+          <select id="regLevel">
+            <option value="beginner">🌱 Beginner — Just starting out</option>
+            <option value="intermediate">💪 Intermediate — Some experience</option>
+            <option value="advanced">🔥 Advanced — Very experienced</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="regGoal">Your Fitness Goal</label>
+          <select id="regGoal">
+            <option value="lose_weight">🏃 Lose Weight</option>
+            <option value="build_muscle">🏋️ Build Muscle</option>
+            <option value="get_fit">💪 Get Generally Fit</option>
+            <option value="flexibility">🧘 Improve Flexibility</option>
+            <option value="learn">📚 Learn About Fitness</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="regSecQ">Security Question (for password reset)</label>
+          <select id="regSecQ">
+            <option value="">— Select a security question —</option>
+            <option value="What was your first pet's name?">What was your first pet's name?</option>
+            <option value="What city were you born in?">What city were you born in?</option>
+            <option value="What is your favorite sport?">What is your favorite sport?</option>
+            <option value="What was your childhood nickname?">What was your childhood nickname?</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="regSecA">Security Answer</label>
+          <input type="text" id="regSecA" placeholder="Your answer (for password reset)">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Create Account 🎉</button>
+        <div id="registerError" class="form-error"></div>
+      </form>
+
+      <!-- Forgot Password Form -->
+      <form id="resetForm" class="auth-form">
+        <div class="form-header">
+          <h2>Reset Password 🔑</h2>
+          <p>Answer your security question to reset</p>
+        </div>
+        <div class="form-group">
+          <label for="resetUsername">Username</label>
+          <input type="text" id="resetUsername" placeholder="Enter your username" required>
+          <button type="button" class="btn btn-outline btn-sm" id="fetchQuestionBtn" style="margin-top:8px">Get Security Question</button>
+        </div>
+        <div id="resetQuestionArea" style="display:none">
+          <div class="form-group">
+            <label id="resetQuestionLabel">Security Question</label>
+            <input type="text" id="resetAnswer" placeholder="Your answer" required>
+          </div>
+          <div class="form-group">
+            <label for="resetNewPass">New Password</label>
+            <input type="password" id="resetNewPass" placeholder="Enter new password" required minlength="6">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Reset Password</button>
+        </div>
+        <div id="resetError" class="form-error"></div>
+        <div class="forgot-password-link">
+          <button type="button" class="btn-link" id="backToLoginBtn">← Back to Login</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="auth-visual">
+      <div class="auth-feature-list">
+        <div class="auth-feature"><span>🤖</span> AI Personal Trainer</div>
+        <div class="auth-feature"><span>📊</span> Progress Dashboard</div>
+        <div class="auth-feature"><span>🏆</span> Earn Medals</div>
+        <div class="auth-feature"><span>📝</span> Knowledge Quizzes</div>
+        <div class="auth-feature"><span>🥗</span> Diet Guidance</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+  <script src="/js/common.js?v=7"></script>
+  <script src="/js/auth.js?v=7"></script>
+</body>
+</html>

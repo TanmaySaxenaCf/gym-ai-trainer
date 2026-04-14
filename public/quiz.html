@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz — FitCoach AI</title>
+  <link rel="stylesheet" href="/css/style.css?v=7">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#6366f1">
+</head>
+<body class="app-page">
+  <nav class="navbar app-nav">
+    <a href="/dashboard" class="nav-brand">
+      <span class="logo">🏋️</span>
+      <span class="brand-text">FitCoach <span class="ai-badge">AI</span></span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinksMenu">
+      <a href="/dashboard" class="nav-link">📊 Dashboard</a>
+      <a href="/chat" class="nav-link">💬 Chat</a>
+      <a href="/quiz" class="nav-link active">📝 Quiz</a>
+      <a href="/records" class="nav-link">🏆 Records</a>
+      <a href="/profile" class="nav-link">👤 Profile</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☀️</button>
+      <button class="btn btn-outline btn-sm" id="logoutBtn" aria-label="Log out">Logout</button>
+    </div>
+  </nav>
+
+  <main class="quiz-container">
+    <!-- Topic Selection -->
+    <section class="quiz-topics" id="quizTopics">
+      <div class="quiz-header fade-in-up">
+        <h1>📝 Knowledge Assessment</h1>
+        <p>Test your fitness knowledge! Each quiz has 5 questions. Score well to earn medals!</p>
+      </div>
+      <div class="topic-grid" id="topicGrid"></div>
+
+      <div class="quiz-history-section fade-in-up">
+        <h2>📊 Recent Results</h2>
+        <div class="quiz-history" id="quizHistory">
+          <p class="empty-state">No quizzes taken yet. Start one above!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz Questions -->
+    <section class="quiz-active" id="quizActive" style="display:none">
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="quizProgressFill"></div>
+      </div>
+      <div class="quiz-question-container fade-in-up" id="questionContainer">
+        <div class="question-number" id="questionNumber">Question 1 of 5</div>
+        <h2 class="question-text" id="questionText"></h2>
+        <div class="options-grid" id="optionsGrid"></div>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn btn-outline" id="prevBtn" disabled>← Previous</button>
+        <button class="btn btn-primary" id="nextBtn">Next →</button>
+      </div>
+    </section>
+
+    <!-- Quiz Results -->
+    <section class="quiz-results" id="quizResults" style="display:none">
+      <div class="results-card fade-in-up">
+        <div class="results-score-circle">
+          <svg width="160" height="160">
+            <circle class="progress-ring-bg" cx="80" cy="80" r="65" />
+            <circle class="results-ring-fill" cx="80" cy="80" r="65" id="resultsRing" />
+          </svg>
+          <div class="results-score-text">
+            <span id="resultsPercent">0%</span>
+          </div>
+        </div>
+        <h2 id="resultsMessage">Great job!</h2>
+        <p id="resultsDetail"></p>
+
+        <div class="results-breakdown" id="resultsBreakdown"></div>
+
+        <div class="results-actions">
+          <button class="btn btn-primary" id="retryBtn">Try Another Quiz 🔄</button>
+          <a href="/chat" class="btn btn-outline">Ask AI About Topics 💬</a>
+          <a href="/dashboard" class="btn btn-ghost">View Dashboard 📊</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+  <script src="/js/common.js?v=7"></script>
+  <script src="/js/quiz.js?v=7"></script>
+</body>
+</html>

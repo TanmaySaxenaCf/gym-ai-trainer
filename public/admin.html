@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — FitCoach AI</title>
+  <link rel="stylesheet" href="/css/style.css?v=7">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#6366f1">
+</head>
+<body class="app-page">
+  <nav class="navbar app-nav">
+    <a href="/dashboard" class="nav-brand">
+      <span class="logo">🏋️</span>
+      <span class="brand-text">FitCoach <span class="ai-badge">AI</span></span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinksMenu">
+      <a href="/dashboard" class="nav-link">📊 Dashboard</a>
+      <a href="/admin" class="nav-link active">⚙️ Admin</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☀️</button>
+      <button class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+    </div>
+  </nav>
+
+  <main class="dashboard-container">
+    <section class="welcome-section fade-in-up">
+      <h1>⚙️ Admin <span class="gradient-text">Panel</span></h1>
+    </section>
+
+    <!-- Admin Stats -->
+    <section class="stats-section fade-in-up" id="adminStats">
+      <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-info"><span class="stat-value" id="aUsers">0</span><span class="stat-label">Users</span></div></div>
+      <div class="stat-card"><div class="stat-icon">💬</div><div class="stat-info"><span class="stat-value" id="aMsgs">0</span><span class="stat-label">Messages</span></div></div>
+      <div class="stat-card"><div class="stat-icon">📝</div><div class="stat-info"><span class="stat-value" id="aQuiz">0</span><span class="stat-label">Quizzes</span></div></div>
+      <div class="stat-card"><div class="stat-icon">🏅</div><div class="stat-info"><span class="stat-value" id="aMedals">0</span><span class="stat-label">Medals</span></div></div>
+      <div class="stat-card"><div class="stat-icon">📅</div><div class="stat-info"><span class="stat-value" id="aActive">0</span><span class="stat-label">Active Today</span></div></div>
+      <div class="stat-card"><div class="stat-icon">⚠️</div><div class="stat-info"><span class="stat-value" id="aErrors">0</span><span class="stat-label">Errors (7d)</span></div></div>
+    </section>
+
+    <!-- Users Table -->
+    <section class="profile-section fade-in-up">
+      <h2 class="section-heading">👥 All Users</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="usersTable">
+          <thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Level</th><th>Msgs</th><th>Quizzes</th><th>Medals</th><th>Admin</th><th>Joined</th></tr></thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Error Log -->
+    <section class="profile-section fade-in-up">
+      <h2 class="section-heading">⚠️ Recent Errors</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="errorsTable">
+          <thead><tr><th>Time</th><th>Route</th><th>User</th><th>Message</th></tr></thead>
+          <tbody id="errorsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+  <script src="/js/common.js?v=7"></script>
+  <script src="/js/admin.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — FitCoach AI</title>
+  <link rel="stylesheet" href="/css/style.css?v=7">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#6366f1">
+</head>
+<body class="app-page">
+  <nav class="navbar app-nav">
+    <a href="/dashboard" class="nav-brand">
+      <span class="logo">🏋️</span>
+      <span class="brand-text">FitCoach <span class="ai-badge">AI</span></span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinksMenu">
+      <a href="/dashboard" class="nav-link active">📊 Dashboard</a>
+      <a href="/chat" class="nav-link">💬 Chat</a>
+      <a href="/quiz" class="nav-link">📝 Quiz</a>
+      <a href="/records" class="nav-link">🏆 Records</a>
+      <a href="/profile" class="nav-link">👤 Profile</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☀️</button>
+      <button class="btn btn-outline btn-sm" id="logoutBtn" aria-label="Log out">Logout</button>
+    </div>
+  </nav>
+
+  <main class="dashboard-container">
+    <!-- Welcome Section -->
+    <section class="welcome-section fade-in-up">
+      <div class="welcome-text">
+        <h1>Welcome back, <span class="gradient-text" id="userName">Champion</span>! 👋</h1>
+        <p id="welcomeMessage">Keep pushing towards your goals!</p>
+      </div>
+      <div class="quick-actions">
+        <a href="/chat" class="action-card" aria-label="Chat with AI trainer">
+          <span class="action-icon">💬</span>
+          <span>Chat with Trainer</span>
+        </a>
+        <a href="/quiz" class="action-card" aria-label="Take a quiz">
+          <span class="action-icon">📝</span>
+          <span>Take a Quiz</span>
+        </a>
+        <div class="streak-badge" id="streakBadge" title="Your daily login streak">
+          🔥 <span id="streakCount">0</span> Day Streak
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Overview -->
+    <section class="stats-section fade-in-up">
+      <div class="stat-card">
+        <div class="stat-icon">💬</div>
+        <div class="stat-info">
+          <span class="stat-value" id="messageCount">0</span>
+          <span class="stat-label">Messages</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📝</div>
+        <div class="stat-info">
+          <span class="stat-value" id="quizCount">0</span>
+          <span class="stat-label">Quizzes Taken</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📈</div>
+        <div class="stat-info">
+          <span class="stat-value" id="avgScore">0%</span>
+          <span class="stat-label">Avg Quiz Score</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-info">
+          <span class="stat-value" id="medalCount">0</span>
+          <span class="stat-label">Medals</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-info">
+          <span class="stat-value" id="daysActive">0</span>
+          <span class="stat-label">Days Active</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress Meter -->
+    <section class="progress-section fade-in-up">
+      <h2 class="section-heading">🎯 Overall Progress — Zero to Hero</h2>
+      <div class="progress-container">
+        <div class="progress-ring-wrapper">
+          <svg class="progress-ring" width="200" height="200">
+            <circle class="progress-ring-bg" cx="100" cy="100" r="85" />
+            <circle class="progress-ring-fill" cx="100" cy="100" r="85" id="progressRing" />
+          </svg>
+          <div class="progress-ring-text">
+            <span class="progress-percent" id="overallPercent">0%</span>
+            <span class="progress-label">Complete</span>
+          </div>
+        </div>
+        <div class="progress-breakdown">
+          <div class="progress-item">
+            <span class="progress-item-label">💬 Chat Engagement</span>
+            <div class="progress-bar"><div class="progress-bar-fill" id="chatProgressBar"></div></div>
+          </div>
+          <div class="progress-item">
+            <span class="progress-item-label">📝 Quizzes Taken</span>
+            <div class="progress-bar"><div class="progress-bar-fill" id="quizProgressBar"></div></div>
+          </div>
+          <div class="progress-item">
+            <span class="progress-item-label">🧠 Knowledge Score</span>
+            <div class="progress-bar"><div class="progress-bar-fill" id="knowledgeProgressBar"></div></div>
+          </div>
+          <div class="progress-item">
+            <span class="progress-item-label">📅 Consistency</span>
+            <div class="progress-bar"><div class="progress-bar-fill" id="consistencyProgressBar"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BMI Health Center -->
+    <section class="bmi-section fade-in-up" style="--delay: 0.15s">
+      <h2 class="section-heading">⚖️ BMI Health Center</h2>
+      <div class="bmi-container" id="bmiContainer">
+        <!-- BMI Input Form (shown when no data) -->
+        <div class="bmi-form-card" id="bmiFormCard">
+          <div class="bmi-form-header">
+            <span class="bmi-form-icon">📏</span>
+            <h3>Enter Your Body Stats</h3>
+            <p>We'll calculate your BMI and create personalized recommendations</p>
+          </div>
+          <form id="bmiForm" class="bmi-form">
+            <div class="bmi-form-grid">
+              <div class="form-group">
+                <label for="bmiHeight">Height (cm)</label>
+                <input type="number" id="bmiHeight" placeholder="170" min="100" max="250" step="1" required>
+              </div>
+              <div class="form-group">
+                <label for="bmiWeight">Weight (kg)</label>
+                <input type="number" id="bmiWeight" placeholder="70" min="20" max="300" step="0.1" required>
+              </div>
+              <div class="form-group">
+                <label for="bmiAge">Age</label>
+                <input type="number" id="bmiAge" placeholder="25" min="10" max="120">
+              </div>
+              <div class="form-group">
+                <label for="bmiGender">Gender</label>
+                <select id="bmiGender">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Calculate BMI 📊</button>
+          </form>
+        </div>
+
+        <!-- BMI Results (shown after calc) -->
+        <div class="bmi-results" id="bmiResults" style="display:none">
+          <div class="bmi-score-card">
+            <div class="bmi-gauge">
+              <div class="bmi-gauge-track">
+                <div class="bmi-gauge-fill" id="bmiGaugeFill"></div>
+                <div class="bmi-gauge-needle" id="bmiNeedle"></div>
+              </div>
+              <div class="bmi-gauge-labels">
+                <span>Under</span><span>Normal</span><span>Over</span><span>Obese</span>
+              </div>
+            </div>
+            <div class="bmi-score-info">
+              <span class="bmi-value" id="bmiValue">0</span>
+              <span class="bmi-category" id="bmiCategory">—</span>
+              <p class="bmi-suggestion" id="bmiSuggestion"></p>
+              <button class="btn btn-outline btn-sm" id="updateBmiBtn">Update Stats ✏️</button>
+            </div>
+          </div>
+
+          <!-- Diet Recommendation -->
+          <div class="bmi-recommendation-card" id="dietCard">
+            <h3 id="dietTitle">🍽️ Diet Plan</h3>
+            <p class="bmi-rec-calories" id="dietCalories"></p>
+            <div class="bmi-meals-list" id="dietMeals"></div>
+            <div class="bmi-tips" id="dietTips"></div>
+          </div>
+
+          <!-- Exercise Focus -->
+          <div class="bmi-recommendation-card" id="exerciseCard">
+            <div class="exercise-focus-header">
+              <span class="exercise-focus-icon" id="exerciseFocusIcon">💪</span>
+              <div>
+                <h3 id="exerciseFocusTitle">Exercise Focus</h3>
+                <p id="exerciseFocusDesc"></p>
+              </div>
+            </div>
+            <div class="exercise-details">
+              <div class="exercise-detail-item">
+                <strong>Recommended Exercises:</strong>
+                <div id="exerciseList2"></div>
+              </div>
+              <div class="exercise-detail-item">
+                <strong>Training Split:</strong> <span id="exerciseSplit"></span>
+              </div>
+              <div class="exercise-detail-item">
+                <strong>Cardio:</strong> <span id="exerciseCardio"></span>
+              </div>
+              <div class="exercise-detail-item warning-item">
+                <strong>⚠️ Avoid:</strong> <span id="exerciseAvoid"></span>
+              </div>
+            </div>
+            <a href="/chat" class="btn btn-primary btn-sm" style="margin-top:12px">💬 Ask AI Trainer for Custom Plan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personal Records Quick View -->
+    <section class="pr-quick-section fade-in-up" style="--delay: 0.2s">
+      <div class="section-heading-row">
+        <h2 class="section-heading">🏋️ Recent Personal Records</h2>
+        <a href="/records" class="btn btn-outline btn-sm">View All Records →</a>
+      </div>
+      <div class="pr-quick-grid" id="prQuickGrid">
+        <div class="empty-state">
+          <p>No records yet.</p>
+          <a href="/records" class="btn btn-primary btn-sm">Log Your First PR →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workout Templates (P3) -->
+    <section class="profile-section fade-in-up" style="--delay: 0.25s">
+      <div class="section-heading-row">
+        <h2 class="section-heading">📋 Workout Templates</h2>
+      </div>
+      <div class="template-grid" id="templateGrid">
+        <div class="skeleton skeleton-card"></div>
+      </div>
+    </section>
+
+    <!-- Topic Performance -->
+    <section class="topic-section fade-in-up">
+      <h2 class="section-heading">📊 Topic Performance</h2>
+      <div class="topic-cards" id="topicCards">
+        <div class="topic-card empty-state">
+          <p>Take some quizzes to see your topic scores here!</p>
+          <a href="/quiz" class="btn btn-primary btn-sm">Take a Quiz →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Medals Section -->
+    <section class="medals-section fade-in-up">
+      <h2 class="section-heading">🏆 Your Medals</h2>
+      <div class="medals-grid" id="medalsGrid">
+        <div class="medal-card locked">
+          <span class="medal-icon">🔒</span>
+          <span class="medal-title">Start chatting to earn medals!</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+  <script src="/js/common.js?v=7"></script>
+  <script src="/js/dashboard.js?v=7"></script>
+</body>
+</html>
